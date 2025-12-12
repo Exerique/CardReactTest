@@ -1,0 +1,136 @@
+.card{
+  border: 1px solid black;
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px lightgray;
+  padding: 20px;
+  margin: 10px;
+  text-align: center;
+  max-width: 250px;
+  display: inline-block;
+  transition: transform 0.1s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+  --x: 50%;
+  --y: 50%;
+  background-color: white;
+}
+
+.card::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('./assets/holographic.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-content{
+  position: relative;
+  z-index: 4;
+}
+
+.card-light-reflection{
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    calc(atan2(calc(50% - var(--y)), calc(50% - var(--x))) * 180deg / 3.14159 + 180deg),
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.4) 10%,
+    transparent 30%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+.card-glint{
+  position: absolute;
+  top: calc(var(--y) - 300px);
+  left: calc(var(--x) - 20px);
+  width: 50px;
+  height: 500px;
+  border-radius: 10px;
+  background: linear-gradient(
+    50deg,
+    rgba(255, 0, 0, 0.5),
+    rgba(255, 127, 0, 0.5),
+    rgba(255, 255, 0, 0.5),
+    rgba(0, 255, 0, 0.5),
+    rgba(0, 0, 255, 0.5),
+    rgba(75, 0, 130, 0.5),
+    rgba(148, 0, 211, 0.5)
+  );
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-sparkle{
+  position: absolute;
+  top: calc(var(--y) - 40px);
+  left: calc(var(--x) - 40px);
+  width: 80px;
+  height: 80px;
+  background-image: url('./assets/Sparkle.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+
+
+.card .card-image{
+  max-width: 60%;
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid lightgray;
+}
+
+.card .card-title{
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color:darkslategray;
+}
+
+.card .card-text{
+  font-family: sans-serif, Helvetica, sans-serif;
+  color: darkslategrey;
+}
+
+.card:hover{
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover .card-light-reflection{
+  opacity: 1;
+}
+
+.card:hover .card-glint{
+  opacity: 1;
+}
+
+.card:hover .card-sparkle{
+  opacity: 0.8;
+}
+
